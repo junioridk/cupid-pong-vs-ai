@@ -93,6 +93,8 @@ function love.update(dt)
 
         ball.x = player.x + player.width
         ball.speedX = math.abs(ball.speedX)
+        ball.speedX = math.min(ball.speedX * 1.05, 900)
+        ball.speedY = ball.speedY * 1.05
     end
 
     if ball.speedX > 0 and
@@ -103,6 +105,9 @@ function love.update(dt)
 
         ball.x = ai.x - ball.size
         ball.speedX = -math.abs(ball.speedX)
+
+        ball.speedX = math.min(ball.speedX * 1.05, 900)
+        ball.speedY = ball.speedY * 1.05
     end
 
     if ball.x > WIDTH then
