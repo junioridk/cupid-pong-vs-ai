@@ -86,15 +86,21 @@ function love.update(dt)
     end
 
     if ball.speedX < 0 and
-       ball.x <= player.x + player.width and
-       ball.x + ball.size >= player.x and
-       ball.y + ball.size >= player.y and
-       ball.y <= player.y + player.height then
+     ball.x <= player.x + player.width and
+     ball.x + ball.size >= player.x and
+     ball.y + ball.size >= player.y and
+     ball.y <= player.y + player.height then
 
-        ball.x = player.x + player.width
-        ball.speedX = math.abs(ball.speedX)
-        ball.speedX = math.min(ball.speedX * 1.05, 900)
-        ball.speedY = ball.speedY * 1.05
+      ball.x = player.x + player.width
+
+      local hitPosition = (ball.y + ball.size / 2) - (player.y + player.height / 2)
+      local normalizedHit = hitPosition / (player.height / 2)
+      local angle = normalizedHit * math.rad(60)
+
+      local speed = math.sqrt(ball.speedX^2 + ball.speedY^2) * 1.1
+
+      ball.speedX = math.abs(speed * math.cos(angle))
+      ball.speedY = speed * math.sin(angle)
     end
 
     if ball.speedX > 0 and
@@ -104,10 +110,16 @@ function love.update(dt)
        ball.y <= ai.y + ai.height then
 
         ball.x = ai.x - ball.size
-        ball.speedX = -math.abs(ball.speedX)
 
-        ball.speedX = math.min(ball.speedX * 1.05, 900)
-        ball.speedY = ball.speedY * 1.05
+        local hitPosition = (ball.y + ball.size / 2) - (ai.y + ai.height / 2)
+        local normalizedHit = hitPosition / (ai.height / 2)
+        local angle = normalizedHit * math.rad(60)
+
+        local speed = math.sqrt(ball.speedX^2 + ball.speedY^2) * 1.1
+
+        ball.speedX = -math.abs(speed * math.cos(angle))
+        ball.speedY = speed * math.sin(angle)
+
     end
 
     if ball.x > WIDTH then
