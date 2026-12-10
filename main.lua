@@ -16,16 +16,16 @@ function love.load()
         y = HEIGHT / 2 - 50,
         width = 15,
         height = 100,
-        speed = 280,
+        speed = 250,
         targetY = HEIGHT / 2,
-        reactionTimer = 0
+        reactionTimer = 0.8
     }
 
     ball = {
         x = WIDTH / 2,
         y = HEIGHT / 2,
         size = 15,
-        speedX = 450,
+        speedX = 350,
         speedY = 150
     }
 
